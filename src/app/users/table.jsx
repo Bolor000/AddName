@@ -36,7 +36,7 @@ export function UsersTable(props) {
     setSelectedUser(user);
     handleEditDiaglog();
   };
-  console.log(selectedUser);
+
   return (
     <div className="w-full">
       <div className="flex items-center py-4">

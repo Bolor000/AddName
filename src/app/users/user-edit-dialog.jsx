@@ -5,44 +5,11 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
 
-export const EditUserDialog = ({
-  isEditDialogOpen,
-  handleEditDiaglog,
-  selectedUser,
-  setData,
-  data,
-}) => {
-  const [firstname, setFirstname] = useState(selectedUser.firstname);
-  const [lastname, setLastname] = useState(selectedUser.lastname);
-  const [email, setEmail] = useState(selectedUser.email);
-  const userId = selectedUser.id;
-  const editUser = async () => {
-    const resJSON = await fetch(`api/users/${userId}`, {
-      method: "PUT",
-      body: JSON.stringify({
-        firstname: firstname,
-        lastname: lastname,
-        email: email,
-      }),
-    });
-    setData([
-      ...data,
-      {
-        firstname: firstname,
-        lastname: lastname,
-        email: email,
-      },
-    ]);
-  };
-  const a = () => {
-    handleEditDiaglog();
-  };
+export const EditUserDialog = ({ isEditDialogOpen, handleEditDiaglog }) => {
   return (
     <Dialog open={isEditDialogOpen}>
       <DialogContent className="sm:max-w-[425px]">
@@ -52,36 +19,22 @@ export const EditUserDialog = ({
         <div className="grid gap-4 py-4">
           <div className="grid gap-2">
             <Label htmlFor="firstname">Firstname</Label>
-            <Input
-              id="firstname"
-              value={firstname}
-              onChange={(e) => setFirstname(e.target.value)}
-            />
+            <Input id="firstname" />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="lastname">Lastname</Label>
-            <Input
-              id="lastname"
-              value={lastname}
-              onChange={(e) => setLastname(e.target.value)}
-            />
+            <Input id="lastname" />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+            <Input id="email" />
           </div>
         </div>
         <DialogFooter>
           <Button variant="outline" type="button" onClick={handleEditDiaglog}>
             Cancel
           </Button>
-          <Button type="submit" onClick={editUser}>
-            Save
-          </Button>
+          <Button type="submit">Save</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
