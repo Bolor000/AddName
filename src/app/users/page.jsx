@@ -41,10 +41,10 @@ const Users = () => {
         </CardContent>
       </Card>
       <UserCreateDialog
-        data={data}
-        setData={setData}
-        open={createModalOpen}
-        onClose={setCreateModalOpen}
+        data =  {data}
+        setData = {setData}
+        createModalOpen = {createModalOpen}
+        setCreateModalOpen = {setCreateModalOpen}
       />
     </div>
   );

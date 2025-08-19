@@ -21,12 +21,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MoreHorizontal, Settings } from "lucide-react";
 import { EditUserDialog } from "./user-edit-dialog";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function UsersTable(props) {
   const { data, setData } = props;
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [value, setValue] = useState();
 
   const handleEditDiaglog = () => {
     setIsEditDialogOpen((prev) => !prev);
@@ -37,10 +38,26 @@ export function UsersTable(props) {
     handleEditDiaglog();
   };
 
+  const deleteUser = async (id) => {
+    await fetch(`/api/users/${id}`, {
+      method: "DELETE",
+    });
+    
+    setData((users) => users.filter((user) => user.id !== id));
+  };
+
+
   return (
     <div className="w-full">
       <div className="flex items-center py-4">
-        <Input placeholder="Нэрээр хайх..." className="max-w-sm" />
+        <Input
+          placeholder="Нэрээр хайх..."
+          className="max-w-sm"
+          value={value}
+          onChange={(e) => {
+            setValue(e.target.value);
+          }}
+        />
       </div>
       <div className="border rounded-md">
         <Table>
@@ -90,7 +107,9 @@ export function UsersTable(props) {
                       <DropdownMenuItem onClick={() => editUser(user)}>
                         Edit
                       </DropdownMenuItem>
-                      <DropdownMenuItem>Delete</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => deleteUser(user.id)}>
+                        Delete
+                      </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableHead>
